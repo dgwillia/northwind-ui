@@ -5,6 +5,8 @@ Component usage and guidelines live in Storybook MDX (`src/components/*/*.mdx`, 
 
 - Stack: React 19, TypeScript 6, Vite 8, MUI 9 (Emotion), Style Dictionary 5, Storybook 11 with the MCP addon and Storybook's agent skills (`.claude/skills`, `.agents/skills`), ESLint, GitHub Actions.
 - `npm run check` = Figma snapshot checks, tokens, theme and DESIGN.md rebuilt and compared, ESLint guardrails, TypeScript.
+- `npm run test:stories` = every story rendered in Chromium (Vitest browser mode), `play` tests, accessibility checks.
+  Playwright is pinned to 1.63.0 so its Chromium build matches the one available in the Claude sandbox.
 - TypeScript is pinned to 6.0.x because typescript-eslint does not support TypeScript 7 yet.
 - npm is pinned to 11.6.2 (`packageManager` in package.json). Use it so `package-lock.json` stays stable.
 - Figma file: `HK9pcsf3PfuzcH5Q9AJT8D` (Northwind UI). It started as a copy of MUI's free community kit.

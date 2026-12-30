@@ -29,6 +29,12 @@ jobs:
       - name: Run the design system check
         run: npm run check
 
+      - name: Install the test browser (same Chromium build as the pinned Playwright)
+        run: npx playwright install --with-deps chromium
+
+      - name: Story tests (render, play functions, accessibility)
+        run: npm run test:stories
+
       - name: Build Storybook (catches broken stories, writes the component manifest)
         run: npm run build-storybook
 
