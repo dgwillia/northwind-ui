@@ -1,5 +1,6 @@
 // Northwind UI guardrails. They apply to people and AI agents alike; CI runs them on every PR.
 // Each message says what to do instead, because agents read lint output and act on it.
+import storybook from 'eslint-plugin-storybook';
 import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
@@ -13,6 +14,8 @@ export default defineConfig(
   // *.figma.js files run inside Figma (top-level await and return), not in Node or the browser.
   { ignores: ['dist', 'storybook-static', 'node_modules', 'sync/*.figma.js'] },
   ...tseslint.configs.recommended,
+  // Storybook's own story rules (CSF format, story naming, no renderer imports).
+  ...storybook.configs['flat/recommended'],
 
   // Everywhere in src: no inline styles, no raw colours. Generated theme files hold the real values and are exempt.
   {

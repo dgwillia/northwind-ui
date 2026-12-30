@@ -2,7 +2,7 @@
 
 Read `AGENTS.md` first. Its rules apply to you. `DESIGN.md` has the design rules and the token reference.
 
-- Stack: React 19, TypeScript 6, Vite 8, MUI 9 (Emotion), Style Dictionary 5, Storybook 10 with the MCP addon, ESLint, GitHub Actions.
+- Stack: React 19, TypeScript 6, Vite 8, MUI 9 (Emotion), Style Dictionary 5, Storybook 11 with the MCP addon and Storybook's agent skills (`.claude/skills`, `.agents/skills`), ESLint, GitHub Actions.
 - `npm run check` = Figma snapshot checks, tokens, theme and DESIGN.md rebuilt and compared, ESLint guardrails, TypeScript.
 - TypeScript is pinned to 6.0.x because typescript-eslint does not support TypeScript 7 yet.
 - npm is pinned to 11.6.2 (`packageManager` in package.json). Use it so `package-lock.json` stays stable.
@@ -92,6 +92,12 @@ as an "In Figma:" paragraph.
 - MUI 9 accepts any string for some props and silently ignores values it doesn't know. `Text` passed
   `text.secondary` (the MUI 5 style) to Typography's `color`, which MUI 9 ignores, so every Text colour rendered as
   primary until 29 Oct. TypeScript can't catch it. Check computed colours in the browser.
+- Storybook 11 split the component manifest: `manifests/components.json` points to per-component docgen files with
+  `$ref`, and the engine changed from react-docgen to react-component-meta. The old parity reader found no props and
+  passed with "0 match". `scripts/manifest.mjs` now reads both and exits with an error if it finds no props. After a
+  Storybook upgrade, check that `npm run parity` still reports the same number of matches.
+- Storybook upgrades add a `## Storybook` section (between `storybook-skills` markers) to AGENTS.md and CLAUDE.md.
+  Keep it in AGENTS.md only; CLAUDE.md already says to read AGENTS.md.
 - MUI X components derive some colours themselves. The Data Grid lightens the divider for its borders, which almost
   vanished with our palette, so `MuiDataGrid` in `src/theme/components.ts` points its border colour at `divider`.
   Check other MUI X components for the same thing when adding them.
