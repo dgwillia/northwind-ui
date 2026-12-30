@@ -11,11 +11,7 @@ import * as Stories_ from './Button.stories';
 
 ## When to use
 
-- Any action: saving, submitting, exporting, opening something.
-- `primary` for the main action in an area (a card, a form, a dialog).
-- `secondary` beside a primary action, for the alternative ("Cancel").
-- `ghost` for low-emphasis actions in toolbars, lists and card footers.
-- `danger` for actions that destroy something, after a confirmation step.
+- Any action: saving, submitting, exporting, opening something. The variant says how important it is (see Props).
 
 ## When not to use
 
@@ -27,7 +23,7 @@ import * as Stories_ from './Button.stories';
 - One `primary` per card, form or dialog.
 - Put the primary action last (rightmost) in a row of buttons.
 - Labels start with a verb, in sentence case: "Export CSV", "Renew permit". Not "OK" or "Yes".
-- Use `loading` while an action runs, instead of disabling the button with no explanation.
+- Use `loading` while an action runs. `danger` needs a confirmation step first.
 - An icon-only button needs an `aria-label`.
 
 ## Related
