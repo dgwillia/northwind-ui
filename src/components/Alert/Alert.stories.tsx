@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
-import { Alert } from './Alert';
+import { Alert } from '@northwind/ui';
 
 const meta = {
   title: 'Components/Alert',
@@ -10,14 +10,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Info: Story = {};
-export const Success: Story = { args: { severity: 'success', children: 'Report exported.' } };
-export const Warning: Story = { args: { severity: 'warning', title: 'Permit expires soon', children: 'Renew before 14 November to avoid a stop.' } };
-export const Error: Story = { args: { severity: 'error', title: 'Upload failed', children: 'The file is over 20 MB. Split it and try again.' } };
-export const Dismissible: Story = { args: { onClose: fn() } };
-
 /** Every severity. */
-export const Overview: Story = {
+export const AllSeverities: Story = {
   parameters: { northwind: { layout: 'column' } },
   render: () => (
     <>
@@ -28,3 +22,14 @@ export const Overview: Story = {
     </>
   ),
 };
+
+/** A warning with a title that says what's wrong and a message that says what to do. */
+export const WarningWithTitle: Story = { args: { severity: 'warning', title: 'Permit expires soon', children: 'Renew before 14 November to avoid a stop.' } };
+
+export const Dismissible: Story = { args: { onClose: fn() } };
+
+export const Info: Story = {};
+
+export const Success: Story = { args: { severity: 'success', children: 'Report exported.' } };
+
+export const ErrorWithTitle: Story = { args: { severity: 'error', title: 'Upload failed', children: 'The file is over 20 MB. Split it and try again.' } };

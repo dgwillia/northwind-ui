@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Text } from './Text';
+import { Text } from '@northwind/ui';
 
 const meta = {
   title: 'Components/Text',
@@ -9,13 +9,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Body: Story = {};
-export const Secondary: Story = { args: { color: 'secondary', children: 'Updated today, 08:12' } };
-export const PageTitle: Story = { args: { variant: 'h5', as: 'h1', children: 'Sites' } };
-export const Truncated: Story = { args: { truncate: true, children: 'A very long site name that will not fit on one line in a narrow column of a dense table' } };
-
 /** Every text style. */
-export const Scale: Story = {
+export const AllVariants: Story = {
   parameters: { northwind: { layout: 'column' } },
   render: () => (
     <>
@@ -31,3 +26,12 @@ export const Scale: Story = {
     </>
   ),
 };
+
+/** A page title: the h5 style on an h1 element, so size and document structure can differ. */
+export const PageTitleAsH1: Story = { args: { variant: 'h5', as: 'h1', children: 'Sites' } };
+
+export const SecondaryColour: Story = { args: { color: 'secondary', children: 'Updated today, 08:12' } };
+
+export const Body: Story = {};
+
+export const Truncated: Story = { args: { truncate: true, children: 'A very long site name that will not fit on one line in a narrow column of a dense table' } };

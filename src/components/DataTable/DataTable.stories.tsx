@@ -27,7 +27,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
-export const Compact: Story = { args: { density: 'compact' } };
+/** Every column type: text, date, number (right-aligned) and status. */
+export const InspectionsWithStatus: Story = {};
+
+export const EmptyWithMessage: Story = { args: { rows: [], emptyMessage: 'No inspections in the last 30 days.' } };
+
 export const Loading: Story = { args: { rows: [], loading: true } };
-export const Empty: Story = { args: { rows: [], emptyMessage: 'No inspections in the last 30 days.' } };
+
+export const Compact: Story = { args: { density: 'compact' } };

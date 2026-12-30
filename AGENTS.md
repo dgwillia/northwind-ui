@@ -32,14 +32,20 @@ These rules are enforced by `npm run check` (ESLint, TypeScript and generated-fi
    Figma. See CLAUDE.md for the sync procedure.
 6. Component styling goes in `src/theme/components.ts`, using theme values only. Not inside the wrapper components.
 7. Wrapper components expose small, named props. Don't add `sx`, `className`, `style` or MUI's `color` to them.
-8. Story files import only from `@northwind/ui` (a component's own story may use `./Component`) and Storybook.
-   For layout use `parameters: { northwind: { layout, maxWidth } }`. Storybook copies a story's imports into the
-   examples agents read, so an MUI import there teaches the wrong thing.
+8. Stories are examples agents copy, so write them as product code:
+   - Import only from `@northwind/ui` and Storybook. For layout use `parameters: { northwind: { layout, maxWidth } }`.
+     Storybook copies a story's imports into the examples agents read.
+   - Name a story by what it shows: `WithError`, `HeadingWithStatus`, `EmptyWithMessage`. Not `Default`, `Error` or
+     `Overview`. Agents often choose a story from its name alone.
+   - Put the three most useful stories first: agents get only the first three in full. Usually an example with
+     real content and every part filled in, then the states that matter.
+   - Use realistic content (site names, real messages), not "Label" or "Value".
+   - Tag a story `!manifest` if agents shouldn't learn from it (reference pages, test-only states).
 
 ## Working
 
 9. Run `npm run check` before you open a pull request. It must pass. If you changed a component's props or JSDoc,
-   also run `npm run build-storybook && npm run parity`, then update the Figma component and its description to
+   also run `npm run build-storybook && npm run manifest:check && npm run parity`, then update the Figma component and its description to
    match (see CLAUDE.md).
 10. Do not merge pull requests. A person merges them.
 

@@ -14,9 +14,22 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
-export const WithAction: Story = { args: { action: <StatusLabel status="success" label="On track" /> } };
-export const WithFooter: Story = {
+/** The full anatomy: title, subtitle, a status in `action`, content, and buttons in `footer`. */
+export const WithStatusAndActions: Story = {
+  args: {
+    action: <StatusLabel status="warning" label="Due in 2 days" />,
+    footer: (
+      <>
+        <Button variant="ghost">Dismiss</Button>
+        <Button>Open report</Button>
+      </>
+    ),
+  },
+};
+
+export const WithStatus: Story = { args: { action: <StatusLabel status="success" label="On track" /> } };
+
+export const WithFooterActions: Story = {
   args: {
     footer: (
       <>
@@ -26,4 +39,7 @@ export const WithFooter: Story = {
     ),
   },
 };
+
+export const TitleAndContent: Story = {};
+
 export const ContentOnly: Story = { args: { title: undefined, subtitle: undefined } };

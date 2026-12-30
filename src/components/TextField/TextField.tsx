@@ -8,14 +8,17 @@ export interface TextFieldProps {
   value?: string;
   /** Starting value when the field manages its own state. */
   defaultValue?: string;
+  /** Called on every change. Use with `value`. */
   onChange?: ChangeEventHandler<HTMLInputElement>;
   /** Hint under the field. When `error` is true, say what is wrong and how to fix it. */
   helperText?: string;
   /** Shows the field in the error state. Pair it with `helperText`. */
   error?: boolean;
+  /** Marks the field as mandatory: adds an asterisk to the label and sets `required` on the input. */
   required?: boolean;
+  /** Can't be edited or focused. */
   disabled?: boolean;
-  /** @default 'text' */
+  /** Input type. Pick the one that fits so the browser offers the right keyboard and autofill. @default 'text' */
   type?: 'text' | 'email' | 'password' | 'number' | 'search' | 'tel' | 'url';
   /** Example input, shown when empty. Not a replacement for `label`. */
   placeholder?: string;

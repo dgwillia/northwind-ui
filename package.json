@@ -20,7 +20,8 @@
     "parity": "node scripts/parity.mjs",
     "figma:descriptions": "node scripts/figma-descriptions.mjs",
     "check": "npm run tokens:from-figma && npm run tokens:build && npm run design-md:build && git diff --exit-code -- tokens src/theme/generated DESIGN.md && npm run lint && npm run typecheck",
-    "design-md:build": "node scripts/build-design-md.mjs"
+    "design-md:build": "node scripts/build-design-md.mjs",
+    "manifest:check": "node scripts/check-manifest.mjs"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",
