@@ -1,0 +1,35 @@
+import { Meta, Title, Description, Canvas, ArgTypes, Stories } from '@storybook/addon-docs/blocks';
+import * as Stories_ from './Text.stories';
+
+<Meta of={Stories_} />
+
+<Title />
+
+<Description />
+
+<Canvas of={Stories_.Scale} />
+
+## When to use
+
+- All text in product code: headings, body, captions.
+
+## When not to use
+
+- Text inside other components. Button, Card, Alert and StatusLabel style their own text: pass a string.
+
+## Rules
+
+- `body2` is the default for dense screens.
+- Pick the variant for its role, not its size. When size and structure differ, set `as`: `variant="h5" as="h1"` for a page title.
+- Use `color="secondary"` for supporting text. Status colours are for status only.
+- Use `truncate` only where the full text is available elsewhere.
+
+## Related
+
+- [Stack](?path=/docs/components-stack--docs): layout around text
+
+## Props
+
+<ArgTypes />
+
+<Stories />

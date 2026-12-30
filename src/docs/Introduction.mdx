@@ -4,10 +4,25 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Northwind UI
 
-A small design system built on MUI (Material UI).
+A small design system built on MUI (Material UI). **Operational and plain:** every screen answers "what needs
+attention?" at a glance, so colour reports status and nothing else.
 
-- **Tokens** start in Figma and flow into an MUI theme.
-- **Components** wrap MUI with a small API. Product code imports from `@northwind/ui`, never from `@mui/material`.
-- **Agents** read this Storybook through the Storybook MCP server.
+- Build only from `@northwind/ui`. Never import `@mui/*` in product code.
+- Each component page says when to use it, when not to, and what to use instead.
+- If the system doesn't have what you need, build it from what exists and list the gap in your PR.
+  Don't work around the system.
 
-Components are under **Components**. Colours are under **Foundations → Palette**.
+## Guidelines
+
+Read the one that fits the task.
+
+- [Writing](?path=/docs/guidelines-writing--docs): case, buttons, errors, dates, numbers.
+- [Layout](?path=/docs/guidelines-layout--docs): spacing steps and layout patterns.
+- [Colour and tokens](?path=/docs/guidelines-colour-and-tokens--docs): colour roles and where tokens come from.
+- [Accessibility](?path=/docs/guidelines-accessibility--docs): what the components don't do for you.
+- [Motion](?path=/docs/guidelines-motion--docs): when things move.
+
+## Not in the system yet
+
+Icons, navigation, links, dialogs, select menus, tabs, date pickers, a grid layout, a divider, a page max width, an
+empty-state component outside tables.

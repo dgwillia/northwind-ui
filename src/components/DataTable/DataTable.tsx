@@ -18,7 +18,7 @@ export interface DataTableColumn<Row> {
    * How the value is shown and sorted.
    * - `text` (default): left-aligned.
    * - `number`: right-aligned, with thousands separators (12,400).
-   * - `date`: a `Date` or ISO string, shown as DESIGN.md says ("Today, 08:12", "Mon 26 Oct"), sorted by time.
+   * - `date`: a `Date` or ISO string, shown as the Writing guidelines say ("Today, 08:12", "Mon 26 Oct"), sorted by time.
    * - `status`: a `{ status, label }` value, shown as a StatusLabel, sorted by label.
    */
   type?: 'text' | 'number' | 'date' | 'status';
@@ -56,7 +56,7 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const pad = (n: number) => String(n).padStart(2, '0');
 
-/** DESIGN.md date format: "Today, 08:12", "Yesterday, 17:40", "Mon 26 Oct", "26 Oct 2025". */
+/** The Writing guidelines' date format: "Today, 08:12", "Yesterday, 17:40", "Mon 26 Oct", "26 Oct 2025". */
 export function formatDate(value: Date | string, now = new Date()): string {
   const d = typeof value === 'string' ? new Date(value) : value;
   const startOf = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();

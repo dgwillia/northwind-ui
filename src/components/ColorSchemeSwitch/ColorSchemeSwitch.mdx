@@ -1,0 +1,28 @@
+import { Meta, Title, Description, Canvas, ArgTypes, Stories } from '@storybook/addon-docs/blocks';
+import * as Stories_ from './ColorSchemeSwitch.stories';
+
+<Meta of={Stories_} />
+
+<Title />
+
+<Description />
+
+<Canvas of={Stories_.Default} />
+
+## When to use
+
+- Letting users choose light, dark or follow the system. Once per app, usually in the header.
+
+## When not to use
+
+- Inside content, or more than once on a screen.
+
+## Rules
+
+- It must be inside `NorthwindProvider`.
+
+## Props
+
+<ArgTypes />
+
+<Stories />

@@ -1,6 +1,7 @@
 # Northwind UI: notes for Claude
 
-Read `AGENTS.md` first. Its rules apply to you. `DESIGN.md` has the design rules and the token reference.
+Read `AGENTS.md` first. Its rules apply to you. `DESIGN.md` has the design thesis, the short rules and the token reference.
+Component usage and guidelines live in Storybook MDX (`src/components/*/*.mdx`, `src/docs/guidelines/*.mdx`).
 
 - Stack: React 19, TypeScript 6, Vite 8, MUI 9 (Emotion), Style Dictionary 5, Storybook 11 with the MCP addon and Storybook's agent skills (`.claude/skills`, `.agents/skills`), ESLint, GitHub Actions.
 - `npm run check` = Figma snapshot checks, tokens, theme and DESIGN.md rebuilt and compared, ESLint guardrails, TypeScript.

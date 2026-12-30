@@ -1,0 +1,22 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guidelines/Colour and tokens" />
+
+# Colour and tokens
+
+**Design thesis:** operational and plain. Every screen answers "what needs attention?" at a glance, so colour reports
+status and nothing else.
+
+## How to use colour
+
+- Colour comes from roles set by the theme. Choose a role through a component prop (`variant`, `status`, `severity`,
+  Text's `color`), never by value. No hex, `rgb()` or theme lookups in product code. Lint blocks them.
+- Status colours (`error`, `warning`, `success`, `info`) report status only. Not for decoration, headings or brand.
+- Never let colour carry meaning alone. Pair it with a label (StatusLabel, Alert title) or text.
+- Every screen works in light and dark. Check both with the scheme toolbar.
+
+## Tokens
+
+- Tokens are decided in Figma and synced into code. Never edit `tokens/` or `src/theme/generated/` by hand.
+- Every value is on [Foundations → Palette](?path=/story/foundations-palette--default) and in the generated section of `DESIGN.md`.
+- Spacing: see [Layout](?path=/docs/guidelines-layout--docs). Type: use [Text](?path=/docs/components-text--docs) variants, which match Figma's text styles.

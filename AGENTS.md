@@ -16,7 +16,9 @@ These rules are enforced by `npm run check` (ESLint, TypeScript and generated-fi
 
 1. Build only from `@northwind/ui`: Alert, Button, Card, ColorSchemeSwitch, DataTable, Stack, StatusLabel, Text,
    TextField. Never import `@mui/*` (including `@mui/x-*`) or `@emotion/*` in product code or stories.
-2. Before using a component, read its stories and props through the Storybook MCP (`docs-show`). Follow `DESIGN.md`.
+2. Before using a component, read its docs with `/component-docs` (or the Storybook MCP): when to use it, when not
+   to, its props and examples. Read the Guidelines page that fits the task (Writing, Layout, Colour and tokens,
+   Accessibility, Motion). Follow `DESIGN.md`.
 3. Layout with `Stack`, text with `Text`. No `style`, `sx`, `className`, hex or `rgb()` values.
 4. If something you need doesn't exist, build the closest thing from what does, and **list the gap in your PR**.
    Do not work around the system. Reported gaps are how it improves.

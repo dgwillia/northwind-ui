@@ -1,0 +1,38 @@
+import { Meta, Title, Description, Canvas, ArgTypes, Stories } from '@storybook/addon-docs/blocks';
+import * as Stories_ from './Button.stories';
+
+<Meta of={Stories_} />
+
+<Title />
+
+<Description />
+
+<Canvas of={Stories_.Overview} />
+
+## When to use
+
+- Any action: saving, submitting, exporting, opening something. The variant says how important it is (see Props).
+
+## When not to use
+
+- Moving to another page with no action taken. A link is the right element; links are not in the system yet, so list the gap in your PR.
+- Showing a state. Use [StatusLabel](?path=/docs/components-statuslabel--docs).
+
+## Rules
+
+- One `primary` per card, form or dialog.
+- Put the primary action last (rightmost) in a row of buttons.
+- Labels start with a verb, in sentence case: "Export CSV", "Renew permit". Not "OK" or "Yes".
+- Use `loading` while an action runs. `danger` needs a confirmation step first.
+- An icon-only button needs an `aria-label`.
+
+## Related
+
+- [Stack](?path=/docs/components-stack--docs): rows of buttons: `direction="row" gap={1}`
+- [Card](?path=/docs/components-card--docs): card actions go in its `footer`
+
+## Props
+
+<ArgTypes />
+
+<Stories />
