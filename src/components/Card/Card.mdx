@@ -1,0 +1,38 @@
+import { Meta, Title, Description, Canvas, ArgTypes, Stories } from '@storybook/addon-docs/blocks';
+import * as Stories_ from './Card.stories';
+
+<Meta of={Stories_} />
+
+<Title />
+
+<Description />
+
+<Canvas of={Stories_.Default} />
+
+## When to use
+
+- Grouping related content: a site, a report, a form.
+- Title, optional subtitle, optional `action` at the top right, `footer` for buttons.
+
+## When not to use
+
+- Cards inside cards. Use Stack and Text for structure inside a card.
+- Many similar records. Use [DataTable](?path=/docs/components-datatable--docs).
+
+## Rules
+
+- Put a StatusLabel or a single ghost Button in `action`, not several controls.
+- Buttons go in `footer`; the primary one last.
+- Spacing inside the card is handled for you. Use `gap={2}` between groups of content.
+
+## Related
+
+- [StatusLabel](?path=/docs/components-statuslabel--docs): status in `action`
+- [Button](?path=/docs/components-button--docs): actions in `footer`
+- [DataTable](?path=/docs/components-datatable--docs): for lists of records
+
+## Props
+
+<ArgTypes />
+
+<Stories />

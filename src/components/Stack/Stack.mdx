@@ -1,0 +1,35 @@
+import { Meta, Title, Description, Canvas, ArgTypes, Stories } from '@storybook/addon-docs/blocks';
+import * as Stories_ from './Stack.stories';
+
+<Meta of={Stories_} />
+
+<Title />
+
+<Description />
+
+<Canvas of={Stories_.Column} />
+
+## When to use
+
+- All layout: rows, columns, gaps, padding, alignment.
+- Spacing steps (1 = 8px): `1` between related controls, `2` inside cards and forms, `3` between sections, `4` around the page.
+
+## When not to use
+
+- Grids of equal columns. A grid layout is not in the system yet: list the gap in your PR. Don't fake one with fixed widths.
+
+## Rules
+
+- Never use divs, `style`, `sx` or CSS for layout. Lint blocks them.
+- `direction="row" justify="between"` puts a heading on the left and an action or status on the right.
+- Use `as` to give the right element (`section`, `form`, `ul`).
+
+## Related
+
+- [Text](?path=/docs/components-text--docs): the text inside your layout
+
+## Props
+
+<ArgTypes />
+
+<Stories />

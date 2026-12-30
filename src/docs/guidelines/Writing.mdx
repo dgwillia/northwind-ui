@@ -1,0 +1,16 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guidelines/Writing" />
+
+# Writing
+
+Rules for any words on screen: labels, buttons, messages, table content.
+
+- **Sentence case** everywhere: "Save changes", not "Save Changes" or "SAVE CHANGES".
+- **Buttons start with a verb**: "Export CSV", "Renew permit". Not "OK" or "Yes".
+- **Status labels describe themselves**: "Overdue", "Pending review", "Due in 2 days". Not "Red" or "Status 3".
+- **Errors say what's wrong and how to fix it**: "Enter a full email address, like name@example.com."
+- **Empty states say what's missing**: "No inspections this week." Not "No data".
+- **Dates and times**: "Today, 08:12", "Yesterday, 17:40", "Mon 26 Oct", "26 Oct 2025" for another year. 24-hour clock.
+  DataTable's `date` columns do this for you; elsewhere use `formatDate` from `@northwind/ui`.
+- **Numbers**: commas for thousands (12,400), and a space before units (4.2 t, 18 °C).

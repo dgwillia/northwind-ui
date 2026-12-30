@@ -1,0 +1,14 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guidelines/Accessibility" />
+
+# Accessibility
+
+The components handle keyboard focus, roles and contrast. These are the parts you still have to get right.
+
+- **Name everything.** TextField needs a `label`. DataTable needs a `label`. An icon-only Button needs an `aria-label`.
+- **Don't rely on colour.** Status needs words: a StatusLabel's label, an Alert's title.
+- **Headings follow the page structure.** Set Text's `as` when the visual size and the level differ.
+- **Errors are specific.** Use TextField's `error` with a `helperText` that says how to fix it.
+- **Motion respects the user's setting.** Don't add animation. See [Motion](?path=/docs/guidelines-motion--docs).
+- **Check both colour schemes.** Storybook's Accessibility panel checks the scheme you're viewing, so look at light and dark.

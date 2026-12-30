@@ -1,0 +1,37 @@
+import { Meta, Title, Description, Canvas, ArgTypes, Stories } from '@storybook/addon-docs/blocks';
+import * as Stories_ from './TextField.stories';
+
+<Meta of={Stories_} />
+
+<Title />
+
+<Description />
+
+<Canvas of={Stories_.Overview} />
+
+## When to use
+
+- Single-line input: names, emails, numbers, search terms.
+
+## When not to use
+
+- Choosing from a fixed list, dates or multi-line text. Select, date picker and text area are not in the system yet: list the gap in your PR.
+
+## Rules
+
+- Always give a `label`. Never use `placeholder` as the label.
+- Set `error` together with a `helperText` that says what's wrong and how to fix it: "Enter a full email address, like name@example.com."
+- Mark mandatory fields with `required`.
+- Use the right `type` (`email`, `tel`, `number`) so the browser helps.
+
+## Related
+
+- [Stack](?path=/docs/components-stack--docs): stack fields in a column with `gap={2}`
+- [Button](?path=/docs/components-button--docs): the form's submit action
+- [Alert](?path=/docs/components-alert--docs): an error about the whole form, not one field
+
+## Props
+
+<ArgTypes />
+
+<Stories />

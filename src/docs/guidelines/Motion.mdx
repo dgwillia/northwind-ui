@@ -1,0 +1,12 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guidelines/Motion" />
+
+# Motion
+
+- Motion explains a change of state. It is never decoration.
+- Use only the motion MUI already provides: button ripples, hover and focus fades, the Data Grid's loading state.
+  Its timings come from the theme. Don't add animation in product code.
+- Nothing moves on its own except a loading indicator.
+- Respect the user's reduced-motion setting (`prefers-reduced-motion`). MUI doesn't turn its transitions off for it
+  by default. This is a known gap (see `GAPS.md`).

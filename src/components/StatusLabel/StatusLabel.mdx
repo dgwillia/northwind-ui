@@ -1,0 +1,37 @@
+import { Meta, Title, Description, Canvas, ArgTypes, Stories } from '@storybook/addon-docs/blocks';
+import * as Stories_ from './StatusLabel.stories';
+
+<Meta of={Stories_} />
+
+<Title />
+
+<Description />
+
+<Canvas of={Stories_.Overview} />
+
+## When to use
+
+- The state of a record: in a table row (a DataTable `status` column) or in a card's `action`.
+- `neutral` waiting or draft, `info` in progress, `success` done, `warning` needs attention soon, `error` failed or overdue.
+
+## When not to use
+
+- Anything clickable. Use [Button](?path=/docs/components-button--docs).
+- Counts, categories or tags. They are not status.
+- A message about the page. Use [Alert](?path=/docs/components-alert--docs).
+
+## Rules
+
+- The label describes itself: "Overdue", "Pending review", "Due in 2 days". Not "Red" or "Status 3".
+- Colour never carries the meaning alone; the label must make sense in greyscale.
+
+## Related
+
+- [DataTable](?path=/docs/components-datatable--docs): its `status` column renders a StatusLabel
+- [Card](?path=/docs/components-card--docs): put a StatusLabel in `action`
+
+## Props
+
+<ArgTypes />
+
+<Stories />

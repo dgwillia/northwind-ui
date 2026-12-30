@@ -1,0 +1,38 @@
+import { Meta, Title, Description, Canvas, ArgTypes, Stories } from '@storybook/addon-docs/blocks';
+import * as Stories_ from './DataTable.stories';
+
+<Meta of={Stories_} />
+
+<Title />
+
+<Description />
+
+<Canvas of={Stories_.Default} />
+
+## When to use
+
+- Lists people scan or compare: inspections, sites, permits.
+- Columns are `text`, `number` (right-aligned), `date` (formatted for you) or `status` (a StatusLabel).
+
+## When not to use
+
+- Two or three items. Use a [Card](?path=/docs/components-card--docs) each.
+- Rows that need buttons or links inside cells. Not supported yet: list the gap in your PR.
+
+## Rules
+
+- Always give a `label` (read by screen readers) and an `emptyMessage` that says what's missing: "No inspections this week."
+- Use `density="compact"` on dense screens.
+- Give the column that needs the most room a higher `grow`.
+- Pass dates as ISO strings or `Date`s. The table formats them.
+
+## Related
+
+- [StatusLabel](?path=/docs/components-statuslabel--docs): what a `status` column renders
+- [Card](?path=/docs/components-card--docs): for a few items instead of a table
+
+## Props
+
+<ArgTypes />
+
+<Stories />

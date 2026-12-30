@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guidelines/Layout" />
+
+# Layout
+
+All layout is [Stack](?path=/docs/components-stack--docs). No divs, `style`, `sx`, `className` or CSS. Lint blocks them.
+
+## Spacing
+
+Spacing steps are multiples of 8px, the same as Figma's `spacing` variables.
+
+| Step | Pixels | Use it for |
+|---|---|---|
+| `1` | 8 | Between related controls (buttons in a row) |
+| `2` | 16 | Inside cards and forms |
+| `3` | 24 | Between sections |
+| `4` | 32 | Around the page |
+
+## Patterns
+
+- **Heading with an action or status on the right:** `<Stack direction="row" justify="between" align="center">`.
+- **Row of buttons:** `<Stack direction="row" gap={1} justify="end">`, primary action last.
+- **Form:** a Stack with `gap={2}` and `as="form"`, buttons in a row at the end.
+- **Page:** a Stack with `gap={3}` and `padding={4}`, a section per group of content.
+
+## Not in the system yet
+
+A grid layout and a page max width. If a screen needs one, list the gap in your PR. Don't fake columns with fixed widths.

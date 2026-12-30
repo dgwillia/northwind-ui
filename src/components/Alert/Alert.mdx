@@ -1,0 +1,38 @@
+import { Meta, Title, Description, Canvas, ArgTypes, Stories } from '@storybook/addon-docs/blocks';
+import * as Stories_ from './Alert.stories';
+
+<Meta of={Stories_} />
+
+<Title />
+
+<Description />
+
+<Canvas of={Stories_.Overview} />
+
+## When to use
+
+- A message about the page or a task: a save that worked, a permit that expires soon, an upload that failed.
+- `info` useful to know, `success` something worked, `warning` may need action, `error` something failed.
+
+## When not to use
+
+- The state of one record. Use [StatusLabel](?path=/docs/components-statuslabel--docs).
+- A problem with one field. Use `error` and `helperText` on [TextField](?path=/docs/components-textfield--docs).
+
+## Rules
+
+- No more than two alerts on one screen.
+- Use `error` only when something failed. Use `warning` for something that needs attention.
+- Give a short `title` and say what to do next in the message.
+- Add `onClose` only when the message can safely be dismissed.
+
+## Related
+
+- [StatusLabel](?path=/docs/components-statuslabel--docs): status of a single record
+- [TextField](?path=/docs/components-textfield--docs): field-level errors
+
+## Props
+
+<ArgTypes />
+
+<Stories />
