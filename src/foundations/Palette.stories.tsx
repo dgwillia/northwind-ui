@@ -38,7 +38,8 @@ const meta = {
   component: Palette,
   // Hidden from agents (Storybook MCP and skills): it's a reference page built with an internal component.
   tags: ['!autodocs', '!manifest'],
-  parameters: { layout: 'fullscreen' },
+  // A colour reference, not UI: it shows low-contrast roles (text.disabled) and labels on every colour on purpose.
+  parameters: { layout: 'fullscreen', a11y: { test: 'todo' } },
 } satisfies Meta<typeof Palette>;
 export default meta;
 

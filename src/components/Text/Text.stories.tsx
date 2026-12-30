@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Text } from '@northwind/ui';
+import { expect } from 'storybook/test';
+import { Text, theme } from '@northwind/ui';
 
 const meta = {
   title: 'Components/Text',
@@ -35,3 +36,41 @@ export const SecondaryColour: Story = { args: { color: 'secondary', children: 'U
 export const Body: Story = {};
 
 export const Truncated: Story = { args: { truncate: true, children: 'A very long site name that will not fit on one line in a narrow column of a dense table' } };
+
+// Regression test, hidden from agents. MUI 9 silently ignores colour names it doesn't know (such as the MUI 5
+// 'text.secondary'), so every Text colour once rendered as primary and nothing caught it. This renders each
+// colour role and checks the colour the browser actually computed against the theme.
+const ROLES = ['primary', 'secondary', 'disabled', 'error', 'warning', 'success', 'info'] as const;
+const rgb = (hex: string) => {
+  const n = parseInt(hex.replace('#', ''), 16);
+  return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
+};
+const light = theme.palette; // The light scheme, which the story tests run in.
+const expected: Record<(typeof ROLES)[number], string> = {
+  primary: light.text.primary,
+  secondary: light.text.secondary,
+  disabled: light.text.disabled,
+  error: light.error.main,
+  warning: light.warning.main,
+  success: light.success.main,
+  info: light.info.main,
+};
+
+export const ColourRolesMatchTheme: Story = {
+  tags: ['!manifest', '!autodocs'],
+  // The disabled sample is low contrast on purpose; this story tests colour, not contrast.
+  parameters: { northwind: { layout: 'column' }, a11y: { test: 'off' } },
+  render: () => (
+    <>
+      {ROLES.map(role => (
+        <Text key={role} color={role}>{role}</Text>
+      ))}
+    </>
+  ),
+  play: async ({ canvas }) => {
+    for (const role of ROLES) {
+      const colour = getComputedStyle(canvas.getByText(role)).color;
+      await expect(colour, `Text color="${role}"`).toBe(rgb(expected[role]));
+    }
+  },
+};

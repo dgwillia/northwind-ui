@@ -41,10 +41,14 @@ These rules are enforced by `npm run check` (ESLint, TypeScript and generated-fi
      real content and every part filled in, then the states that matter.
    - Use realistic content (site names, real messages), not "Label" or "Value".
    - Tag a story `!manifest` if agents shouldn't learn from it (reference pages, test-only states).
+   - When a component's behaviour could break without TypeScript noticing, add a `play` test that checks what the
+     browser renders (see `ColourRolesMatchTheme` in Text's stories).
 
 ## Working
 
-9. Run `npm run check` before you open a pull request. It must pass. If you changed a component's props or JSDoc,
+9. Run `npm run check` and `npm run test:stories` before you open a pull request. Both must pass. Story tests
+   render every story, run its `play` function and check accessibility. Fix only failures your change caused;
+   report others. Ask before changing a design to fix contrast. If you changed a component's props or JSDoc,
    also run `npm run build-storybook && npm run manifest:check && npm run parity`, then update the Figma component and its description to
    match (see CLAUDE.md).
 10. Do not merge pull requests. A person merges them.
@@ -58,6 +62,11 @@ For every change to how the UI looks (you create, change, or delete a component,
 
 1. `/component-docs`: look up the components to reuse, with their props and usage examples, before you edit any file.
 2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project.
-3. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
+3. To test stories in the CLI run:
+   ```sh
+   npx storybook tools test run [files...]   # every story, or these story files
+   npx storybook tools test run --changed    # the stories your changes affect
+   ```
+4. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
 
 <!-- END:storybook-skills -->

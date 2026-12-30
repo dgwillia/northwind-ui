@@ -53,3 +53,5 @@ The parity check (`npm run parity`) treats these as expected via `sync/parity.co
 | Figma changes made without an export go unnoticed (tokens and components) | Sync design | Scheduled agent export, or Enterprise REST API |
 | Code Connect not set up (needs a Figma Organization plan) | Acme UI | Map components once the plan allows it |
 | MUI transitions and ripples ignore the reduced-motion setting | Motion guidelines (Storybook) | Turn them off in `src/theme` when `prefers-reduced-motion` is set |
+| ColorSchemeSwitch: unselected options are 4.47:1 contrast in light mode (WCAG AA needs 4.5:1). MUI's ToggleButton default colour | Story tests (accessibility, set to `todo`) | Design decision: darker unselected text via `MuiToggleButton` in `src/theme/components.ts`, then set the story back to `error` |
+| Accessibility checks run in light mode only | Story tests | Run the story tests a second time with the dark scheme |
