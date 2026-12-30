@@ -14,6 +14,7 @@ const COLORS = {
 } as const;
 
 export interface TextProps {
+  /** The text. */
   children: ReactNode;
   /**
    * Text style. Same names as Figma's `typography/*` text styles.
@@ -32,7 +33,7 @@ export interface TextProps {
    * document structure differ, e.g. `variant="h5" as="h1"` for a page title.
    */
   as?: 'p' | 'span' | 'div' | 'label' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
-  /** @default 'inherit' */
+  /** Horizontal alignment. @default 'inherit' */
   align?: 'inherit' | 'left' | 'center' | 'right';
   /** Cut long text to one line with an ellipsis. */
   truncate?: boolean;

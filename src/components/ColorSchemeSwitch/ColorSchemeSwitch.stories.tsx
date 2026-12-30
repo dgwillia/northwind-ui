@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ColorSchemeSwitch } from './ColorSchemeSwitch';
+import { ColorSchemeSwitch } from '@northwind/ui';
 
 const meta = {
   title: 'Components/ColorSchemeSwitch',

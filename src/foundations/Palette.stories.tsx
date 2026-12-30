@@ -36,7 +36,8 @@ function Palette() {
 const meta = {
   title: 'Foundations/Palette',
   component: Palette,
-  tags: ['!autodocs'],
+  // Hidden from agents (Storybook MCP and skills): it's a reference page built with an internal component.
+  tags: ['!autodocs', '!manifest'],
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof Palette>;
 export default meta;

@@ -11,8 +11,9 @@ const ALIGN = { start: 'flex-start', center: 'center', end: 'flex-end', stretch:
 const JUSTIFY = { start: 'flex-start', center: 'center', end: 'flex-end', between: 'space-between' } as const;
 
 export interface StackProps {
+  /** The items to lay out. */
   children?: ReactNode;
-  /** @default 'column' */
+  /** `column` stacks top to bottom; `row` places side by side. @default 'column' */
   direction?: 'row' | 'column';
   /** Space between children, in spacing steps (1 = 8px). @default 0 */
   gap?: SpacingStep;

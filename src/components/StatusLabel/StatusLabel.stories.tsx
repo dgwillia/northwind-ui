@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { StatusLabel } from './StatusLabel';
+import { StatusLabel } from '@northwind/ui';
 
 const meta = {
   title: 'Components/StatusLabel',
@@ -9,14 +9,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Neutral: Story = {};
-export const Info: Story = { args: { status: 'info', label: 'In progress' } };
-export const Success: Story = { args: { status: 'success', label: 'Approved' } };
-export const Warning: Story = { args: { status: 'warning', label: 'Due in 2 days' } };
-export const Error: Story = { args: { status: 'error', label: 'Overdue' } };
-
 /** Every status. */
-export const Overview: Story = {
+export const AllStatuses: Story = {
   parameters: { northwind: { layout: 'row' } },
   render: () => (
     <>
@@ -28,3 +22,13 @@ export const Overview: Story = {
     </>
   ),
 };
+
+export const Neutral: Story = {};
+
+export const Info: Story = { args: { status: 'info', label: 'In progress' } };
+
+export const Success: Story = { args: { status: 'success', label: 'Approved' } };
+
+export const Warning: Story = { args: { status: 'warning', label: 'Due in 2 days' } };
+
+export const Error: Story = { args: { status: 'error', label: 'Overdue' } };

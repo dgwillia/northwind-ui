@@ -32,8 +32,11 @@ function valuesFromSource(prop, file) {
   return block ? [...block[1].matchAll(/^\s{2}['"]?([\w-]+)['"]?\s*:/gm)].map(x => x[1]) : null;
 }
 
-function prop(name, def, file) {
+function prop(name, def, root) {
   const t = def.type ?? {};
+  // The file that declares the prop. Not meta.filePath: when stories import from '@northwind/ui' that's src/index.ts.
+  const declared = def.declarations?.[0]?.fileName ?? def.parent?.fileName;
+  const file = declared ? resolve(root, declared) : null;
   let kind = 'other', values = null;
   if (t.name === 'enum' && t.value?.every(v => /^['"]/.test(v.value))) {
     kind = 'values';
@@ -54,17 +57,17 @@ export function loadComponents(manifestPath) {
     process.exit(2);
   }
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  const root = resolve(dirname(manifestPath), '../..');   // storybook-static/manifests → project root
   const out = [];
   for (const entry of Object.values(manifest.components ?? {})) {
     const doc = entry.docgen?.$ref ? follow(entry.docgen.$ref, manifestPath) : entry;
     const meta = doc?.reactComponentMeta;
     if (!meta?.props) continue;                       // foundations pages and other non-components
-    const file = meta.filePath ? resolve(dirname(manifestPath), '../..', meta.filePath) : null;
     out.push({
       name: entry.name ?? doc.name,
       description: entry.description ?? doc.description ?? '',
       path: doc.path ?? entry.path,
-      props: Object.fromEntries(Object.entries(meta.props).map(([k, d]) => [k, prop(k, d, file)])),
+      props: Object.fromEntries(Object.entries(meta.props).map(([k, d]) => [k, prop(k, d, root)])),
     });
   }
   if (!out.length) {

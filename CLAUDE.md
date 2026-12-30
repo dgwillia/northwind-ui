@@ -65,6 +65,13 @@ For **components**: code leads, so Figma is checked against the code. See *Compo
    layer list.
 6. Rename or repair variants; never delete one that instances may use.
 
+## What agents read (Storybook manifest)
+
+- Agents learn components from Storybook: docgen (props and JSDoc), the component's MDX page and its first three
+  stories. `npm run manifest:check` (in CI) fails if a component or prop has no description.
+- The manifest debugger is at `http://localhost:6006/manifests/components.html` while Storybook runs.
+- Story naming and order rules are in AGENTS.md rule 8.
+
 ## Component descriptions (code → Figma, generated)
 
 Figma descriptions on the Northwind page are generated from the code (JSDoc, props and their Figma mapping,

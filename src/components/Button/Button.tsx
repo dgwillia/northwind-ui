@@ -20,7 +20,7 @@ export interface ButtonProps {
    * @default 'primary'
    */
   variant?: keyof typeof VARIANTS;
-  /** @default 'medium' */
+  /** `small` for dense toolbars and table actions; `medium` everywhere else. @default 'medium' */
   size?: 'small' | 'medium';
   /** Icon before the label. */
   startIcon?: ReactNode;
@@ -28,11 +28,13 @@ export interface ButtonProps {
   endIcon?: ReactNode;
   /** Shows a spinner and disables the button while an action runs. */
   loading?: boolean;
+  /** Can't be pressed. Use `loading` instead while an action runs. */
   disabled?: boolean;
   /** Stretch to the width of the container. */
   fullWidth?: boolean;
-  /** @default 'button' */
+  /** Use `submit` for a form's main button. @default 'button' */
   type?: 'button' | 'submit' | 'reset';
+  /** Called when the button is pressed. */
   onClick?: MouseEventHandler<HTMLButtonElement>;
   /** Needed when the button has an icon and no visible text. */
   'aria-label'?: string;

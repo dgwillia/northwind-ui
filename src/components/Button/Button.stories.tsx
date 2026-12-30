@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button } from './Button';
+import { Button } from '@northwind/ui';
 
 const meta = {
   title: 'Components/Button',
@@ -9,16 +9,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Primary: Story = {};
-export const Secondary: Story = { args: { variant: 'secondary', children: 'Cancel' } };
-export const Ghost: Story = { args: { variant: 'ghost', children: 'View details' } };
-export const Danger: Story = { args: { variant: 'danger', children: 'Delete invoice' } };
-export const Small: Story = { args: { size: 'small' } };
-export const Loading: Story = { args: { loading: true } };
-export const Disabled: Story = { args: { disabled: true } };
-
 /** All variants side by side. */
-export const Overview: Story = {
+export const AllVariants: Story = {
   parameters: { northwind: { layout: 'row' } },
   render: () => (
     <>
@@ -30,3 +22,17 @@ export const Overview: Story = {
     </>
   ),
 };
+
+export const Loading: Story = { args: { loading: true } };
+
+export const Small: Story = { args: { size: 'small' } };
+
+export const Primary: Story = {};
+
+export const Secondary: Story = { args: { variant: 'secondary', children: 'Cancel' } };
+
+export const Ghost: Story = { args: { variant: 'ghost', children: 'View details' } };
+
+export const Danger: Story = { args: { variant: 'danger', children: 'Delete invoice' } };
+
+export const Disabled: Story = { args: { disabled: true } };
